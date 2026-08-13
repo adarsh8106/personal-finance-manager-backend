@@ -104,7 +104,7 @@ src
 ### Clone Repository
 
 ```bash
-git clone https://github.com/adarsh8106/personal-finance-backend.git
+git clone https://github.com/adarsh8106/personal-finance-manager-backend.git
 ```
 
 ### Open Project
