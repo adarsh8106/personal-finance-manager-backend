@@ -47,7 +47,6 @@ src
 ├── exception
 ├── config
 ├── security
-└── util
 ```
 
 ---
