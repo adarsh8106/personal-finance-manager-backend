@@ -11,6 +11,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -25,12 +26,26 @@ public class DashboardService {
         User user = userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        BigDecimal totalIncome = transactionRepository.getTotalIncome(user.getId());
-        BigDecimal totalExpense = transactionRepository.getTotalExpense(user.getId());
+        int month = LocalDate.now().getMonthValue();
+        int year = LocalDate.now().getYear();
+
+        BigDecimal totalIncome =
+                transactionRepository.getMonthlyIncome(user.getId(), month, year);
+
+        BigDecimal totalExpense =
+                transactionRepository.getMonthlyExpense(user.getId(), month, year);
 
         BigDecimal balance = totalIncome.subtract(totalExpense);
 
-        long totalTransactions = transactionRepository.countByUser(user);
+        LocalDate startDate = LocalDate.of(year, month, 1);
+        LocalDate endDate = startDate.withDayOfMonth(startDate.lengthOfMonth());
+
+        long totalTransactions =
+                transactionRepository.countByUserAndDateBetween(
+                        user,
+                        startDate,
+                        endDate
+                );
 
         return DashboardResponse.builder()
                 .totalIncome(totalIncome)

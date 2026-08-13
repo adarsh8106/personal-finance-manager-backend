@@ -40,6 +40,13 @@ public class TransactionController {
         return transactionService.searchTransactions(authentication, keyword);
     }
 
+    @GetMapping("/current-month")
+    public List<TransactionResponse> getCurrentMonthTransactions(
+            Authentication authentication) {
+
+        return transactionService.getCurrentMonthTransactions(authentication);
+    }
+
     @PutMapping("/{id}")
     public TransactionResponse updateTransaction(
             @PathVariable Long id,

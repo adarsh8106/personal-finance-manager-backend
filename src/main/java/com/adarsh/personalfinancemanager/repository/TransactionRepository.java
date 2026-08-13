@@ -2,12 +2,14 @@ package com.adarsh.personalfinancemanager.repository;
 
 import com.adarsh.personalfinancemanager.dto.CategoryReportResponse;
 import com.adarsh.personalfinancemanager.entity.Transaction;
+import com.adarsh.personalfinancemanager.entity.TransactionType;
 import com.adarsh.personalfinancemanager.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
@@ -17,6 +19,11 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     List<Transaction> findByUserAndTitleContainingIgnoreCase(User user, String keyword);
 
     List<Transaction> findTop5ByUserOrderByDateDesc(User user);
+
+    List<Transaction> findByUserAndDateBetween(User user, LocalDate start, LocalDate end);
+
+    long countByUserAndDateBetween(User user, LocalDate startDate, LocalDate endDate);
+
 
     @Query("""
 SELECT COALESCE(SUM(t.amount),0)

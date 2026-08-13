@@ -144,4 +144,31 @@ public class TransactionService {
                 .toList();
     }
 
+    public List<TransactionResponse> getCurrentMonthTransactions(
+            Authentication authentication) {
+
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        LocalDate now = LocalDate.now();
+
+        return transactionRepository
+                .findByUserAndDateBetween(
+                        user,
+                        now.withDayOfMonth(1),
+                        now.withDayOfMonth(now.lengthOfMonth())
+                )
+                .stream()
+                .map(transaction -> TransactionResponse.builder()
+                        .id(transaction.getId())
+                        .title(transaction.getTitle())
+                        .amount(transaction.getAmount())
+                        .type(transaction.getType())
+                        .date(transaction.getDate())
+                        .note(transaction.getNote())
+                        .category(transaction.getCategory().getName())
+                        .build())
+                .toList();
+    }
+
 }

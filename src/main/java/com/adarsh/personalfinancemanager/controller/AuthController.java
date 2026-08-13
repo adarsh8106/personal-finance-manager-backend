@@ -26,9 +26,4 @@ public class AuthController {
         return authService.login(request);
     }
 
-//    @PostMapping("/login")
-//    public String test() {
-//        return "LOGIN API WORKING";
-//    }
-
 }
